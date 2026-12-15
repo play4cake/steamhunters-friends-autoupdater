@@ -47,6 +47,7 @@ label.num { display: flex; justify-content: space-between; align-items: center; 
 #log a { color: #fff; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #log a:hover { color: var(--accent); }
 #log .time { color: var(--muted); font-size: 11px; }
+#log .private { font-size: 11px; }
 #log .empty { display: block; color: var(--muted); text-align: center; padding: 10px 0; }
 .ok { color: var(--ok); } .refused, .error { color: var(--err); } .no-button { color: var(--warn); }
 /* switch */

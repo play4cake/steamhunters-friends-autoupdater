@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.2 (2026-12-16)
+
+- Fixed "unexpected response (HTTP 200)" on every profile: an update is now judged by the same rule as on
+  the site (any successful response without an error), not only by JSON with `success: true`.
+- A web page or broken JSON in place of the API response is still an error. The log entry now shows the
+  response type and its first 150 characters.
+- Friends with private game details are still requested in every round, so their stats load once they make
+  them public. Until then they are counted and logged as 🔒 instead of ✓.
+- The queue skips your own profile while its game details are private.
+
 ## 2.3.1 (2026-12-15)
 
 - "Skip profiles updated within, h" is now limited to 24 hours (was 168). Values saved by

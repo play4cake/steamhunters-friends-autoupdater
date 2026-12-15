@@ -29,8 +29,9 @@ The update form on a SteamHunters profile page:
 
 The button is enabled by the site after the page loads. A click sends
 `POST https://steamhunters.com/api/steam-users/<steamid>/update` with the anti-forgery token
-(`#antiForgeryToken input`) in a header and in the body. The response is JSON:
-`{ "success": true|false, "data": …, "error": { "message": … } }`. On success the site reloads the page.
+(`#antiForgeryToken input`) in a header and in the body. The site treats any 2xx response without an error
+as success. The body can be JSON (`{ "success": true|false, "data": …, "error": { "message": … } }`), plain
+text or empty. On success the site reloads the page.
 
 ## Queue (`runner.js`)
 
@@ -38,24 +39,29 @@ The queue runs only in the tab `https://steamhunters.com/#sh-autoupdate-runner`,
 
 1. Reads the signed-in Steam ID from the page (`sh.identity`).
 2. Loads every page of `/profiles/<steamid>/friends?sort=updated` (100 profiles per page, 1.5 s apart, at
-   most 100 pages) and parses the list embedded in the page: Steam ID, name, last update time. Your own
+   most 100 pages) and parses the list embedded in the page: Steam ID, name, last update time, private game details. Your own
    profile is added if it is missing.
 3. Orders the list: your profile first, then profiles never updated on SteamHunters, then the rest from
    the oldest update to the newest.
-4. Skips profiles updated within the skip window, then sends the update request for each remaining
+4. Skips profiles updated within the skip window, and your own profile while its game details are private.
+   Then sends the update request for each remaining
    profile, waiting the configured delay after each one.
 
 | Response | Behaviour |
 | --- | --- |
-| JSON with `success: true` | Counted as updated |
-| JSON with `success: false`, or an HTTP error | Counted as refused, the reason is written to the log |
-| Any other response | Counted as an error |
+| 2xx without an error | Counted as updated, or as private (🔒) if the friends list marks the profile as private |
+| JSON with `success: false` or `error`, or an HTTP error | Counted as refused, the reason is written to the log |
+| A web page or broken JSON | Counted as an error, the type and start of the response are written to the log |
 | Three refusals or errors in a row | Waits 10 minutes, then continues |
 | 429 Too Many Requests | Waits for `Retry-After` (10 minutes if absent) |
 | 524 Cloudflare timeout | Up to three attempts, 5 s apart, as the site does; then counted as an error |
 | 400 anti-forgery error | Reloads the tab for a fresh token, at most twice in 10 minutes; then pauses |
 | Cloudflare challenge | Pauses until the user presses Resume |
 | Signed out | Pauses until the user signs in and presses Resume |
+
+Friends with private game details are requested like everyone else: the request is how the site finds out
+that a profile has become public. The mark comes from the friends list loaded at the start of the round, so
+a profile that has just become public is shown as 🔒 once more and as ✓ from the next round.
 
 ### State and commands
 
