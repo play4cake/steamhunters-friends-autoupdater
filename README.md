@@ -1,6 +1,34 @@
 <p align="center"><img src="docs/banner.png" alt="SteamHunters Friends Auto Updater" width="100%"></p>
 
-<p align="center"><b>English</b> · <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
+
+<p align="center">
+  <a href="https://github.com/play4cake/steamhunters-friends-autoupdater/releases/latest"><img src="https://img.shields.io/github/v/release/play4cake/steamhunters-friends-autoupdater?label=release&color=3fb950" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Chrome-110%2B-4285f4?logo=googlechrome&logoColor=white" alt="Chrome 110+">
+  <img src="https://img.shields.io/badge/Manifest-V3-34a853" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/site-steamhunters.com-1b2838?logo=steam&logoColor=white" alt="steamhunters.com">
+  <img src="https://img.shields.io/badge/tracking-none-brightgreen" alt="No tracking">
+  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+</p>
+
+<a id="contents"></a>
+
+## 📖 Contents · Содержание
+
+| 🇬🇧 English | 🇷🇺 Русский |
+| --- | --- |
+| [🏆 SteamHunters Friends Auto Updater](#english) | [🏆 SteamHunters Friends Auto Updater](#russian) |
+| [✨ What it does](#en-what-it-does) | [✨ Что умеет](#ru-what-it-does) |
+| [📦 Install](#en-install) | [📦 Установка](#ru-install) |
+| [🚀 How to use](#en-how-to-use) | [🚀 Как пользоваться](#ru-how-to-use) |
+| [⚙️ Settings](#en-settings) | [⚙️ Настройки](#ru-settings) |
+| [❓ FAQ](#en-faq) | [❓ Вопросы](#ru-faq) |
+| [🔒 Privacy](#en-privacy) | [🔒 Приватность](#ru-privacy) |
+| [🛠️ For developers](#en-for-developers) | [🛠️ Для разработчиков](#ru-for-developers) |
+| [⚠️ Disclaimer](#en-disclaimer) | [⚠️ Оговорка](#ru-disclaimer) |
+| [📄 License](#en-license) | [📄 Лицензия](#ru-license) |
+
+<a id="english"></a>
 
 # 🏆 SteamHunters Friends Auto Updater
 
@@ -8,6 +36,7 @@ A Chrome extension that presses the **Update** button on [SteamHunters](https://
 
 Your profile and your friends' profiles stay up to date, and you don't have to open them one by one.
 
+<a id="en-what-it-does"></a>
 ## ✨ What it does
 
 - 👥 **Updates you and all your friends.** Press Start once, and the extension goes through your whole
@@ -17,6 +46,7 @@ Your profile and your friends' profiles stay up to date, and you don't have to o
 - 📋 **Shows what happened.** A small log shows the last 50 results: ✓ updated, ✕ refused.
 - 🔒 **Stays in your browser.** It talks only to steamhunters.com. No servers, no tracking.
 
+<a id="en-install"></a>
 ## 📦 Install
 
 You need Chrome 110 or newer and a SteamHunters account (sign in on the site through Steam).
@@ -28,6 +58,7 @@ You need Chrome 110 or newer and a SteamHunters account (sign in on the site thr
 
 > Keep the folder where it is: Chrome loads the extension from it every time.
 
+<a id="en-how-to-use"></a>
 ## 🚀 How to use
 
 <img src="docs/popup.png" alt="Extension popup" width="320" align="right">
@@ -51,6 +82,7 @@ Counters: ✓ updated · ✕ refused · ⤼ skipped (updated recently).
 
 <br clear="right">
 
+<a id="en-settings"></a>
 ## ⚙️ Settings
 
 | Setting | Default | What it means |
@@ -64,6 +96,7 @@ Counters: ✓ updated · ✕ refused · ⤼ skipped (updated recently).
 
 With the default settings, 550 friends take about 9 hours, and each profile is updated about once a day.
 
+<a id="en-faq"></a>
 ## ❓ FAQ
 
 **Why is my own profile marked ✕?**
@@ -87,6 +120,7 @@ profile.
 **Can I run it on two computers?**
 Yes, but run the queue on one of them only. Otherwise every friend is updated twice.
 
+<a id="en-privacy"></a>
 ## 🔒 Privacy
 
 - The extension talks **only** to steamhunters.com.
@@ -95,6 +129,7 @@ Yes, but run the queue on one of them only. Otherwise every friend is updated tw
 - Settings, the queue and the log (with your friends' names and Steam IDs) are stored only in your
   browser. Remove the extension, and they are gone.
 
+<a id="en-for-developers"></a>
 ## 🛠️ For developers
 
 There is no build step: edit the files in `chrome-extension/`, then press the reload arrow on the
@@ -104,6 +139,7 @@ extension card in `chrome://extensions`.
 - `tools/make-icons.py` draws the icons, `tools/pack.sh` builds the release zip.
 - Changes: [CHANGELOG.md](CHANGELOG.md). Security reports: [SECURITY.md](SECURITY.md).
 
+<a id="en-disclaimer"></a>
 ## ⚠️ Disclaimer
 
 This is an unofficial project. It is not connected to SteamHunters or Valve. Steam is a trademark of
@@ -111,6 +147,141 @@ Valve Corporation.
 
 Every update is a request from your account. If the site starts refusing updates, make the delay longer.
 
+<a id="en-license"></a>
 ## 📄 License
 
 [MIT](LICENSE)
+
+<p align="right"><a href="#contents">⬆️ Contents</a></p>
+
+---
+
+<a id="russian"></a>
+
+# 🏆 SteamHunters Friends Auto Updater
+
+Расширение для Chrome, которое само нажимает кнопку **Update** на сайте
+[SteamHunters](https://steamhunters.com).
+
+Твой профиль и профили друзей всегда свежие, и не нужно открывать их по одному.
+
+<a id="ru-what-it-does"></a>
+## ✨ Что умеет
+
+- 👥 **Обновляет тебя и всех друзей.** Нажал «Start» один раз, и расширение проходит весь список друзей
+  в фоновой вкладке, по одному профилю.
+- 🔁 **Повторяет само.** Когда список пройден, ждёт и начинает заново.
+- 👆 **Обновляет открытые профили.** Открыл любой профиль на SteamHunters, и Update нажмётся сам.
+- 📋 **Показывает, что произошло.** В журнале последние 50 результатов: ✓ обновлён, ✕ отказ.
+- 🔒 **Работает только в твоём браузере.** Обращается только к steamhunters.com. Никаких серверов и
+  слежки.
+
+<a id="ru-install"></a>
+## 📦 Установка
+
+Нужен Chrome 110 или новее и аккаунт SteamHunters (вход на сайт через Steam).
+
+1. ⬇️ Скачай zip со страницы [Releases](../../releases) и распакуй.
+2. 🧩 Открой `chrome://extensions` и включи **Режим разработчика** (справа вверху).
+3. 📂 Нажми **Загрузить распакованное расширение** и выбери распакованную папку.
+4. 📌 Закрепи значок расширения на панели.
+
+> Не перемещай папку: Chrome каждый раз загружает расширение из неё.
+
+<a id="ru-how-to-use"></a>
+## 🚀 Как пользоваться
+
+<img src="docs/popup.png" alt="Окно расширения" width="320" align="right">
+
+1. Нажми на значок расширения.
+2. Нажми **Start**.
+3. Готово. В фоне откроется закреплённая вкладка SteamHunters, очередь идёт в ней.
+
+| Кнопка | Что делает |
+| --- | --- |
+| ▶️ Start | Запускает новый круг |
+| ⏯️ Resume | Продолжает с того места, где остановилась |
+| ⏸️ Pause | Ставит на паузу после текущего профиля |
+| ⏹️ Stop | Останавливает и сбрасывает счётчики |
+| 🗂️ tab | Показывает вкладку очереди (и открывает заново, если её закрыли) |
+
+Счётчики: ✓ обновлено · ✕ отказ · ⤼ пропущено (недавно обновлялись).
+
+💡 **Совет:** в Chrome открой Настройки → Производительность и добавь `steamhunters.com` в список сайтов,
+которые всегда остаются активными. Тогда Chrome не усыпит вкладку очереди.
+
+<br clear="right">
+
+<a id="ru-settings"></a>
+## ⚙️ Настройки
+
+Окно расширения на английском, поэтому названия настроек ниже тоже на английском.
+
+| Настройка | По умолчанию | Что значит |
+| --- | --- | --- |
+| ⏱️ Delay between profiles | 60 с | Пауза между двумя обновлениями |
+| 🕒 Skip profiles updated within | 24 ч | Недавно обновлённые профили пропускаются. От 0 до 24 ч; 0 — обновлять всех |
+| 🔁 Repeat | вкл | Начинать новый круг, когда список пройден |
+| 💤 Gap between rounds | 60 мин | Перерыв перед следующим кругом |
+| 👆 Profiles I open | вкл | Нажимать Update на любом открытом профиле |
+| 🎯 Only this SteamID64 | пусто | Нажимать Update только на этом одном профиле |
+
+С настройками по умолчанию 550 друзей проходятся примерно за 9 часов, а каждый профиль обновляется
+примерно раз в сутки.
+
+<a id="ru-faq"></a>
+## ❓ Вопросы
+
+**Почему мой профиль с ✕?**
+В Steam скрыта информация об играх. Открой Steam → Редактировать профиль → настройки приватности и
+сделай информацию об играх открытой для всех.
+
+**Закрытых друзей тоже обновляет?**
+Да. Они остаются в очереди, ведь профиль могут открыть позже. Пока он закрыт, сайт может отказать.
+
+**В очереди написано «Cloudflare check» или «Paused».**
+Нажми **tab**, дождись загрузки сайта (если надо, войди), потом нажми **Resume**.
+
+**Написано «queue tab not responding».**
+Chrome закрыл или заморозил вкладку. Нажми **tab**, и она перезагрузится.
+
+**Ничего не происходит, когда открываю профиль.**
+Проверь, что переключатель **Profiles I open** включён и в **Only this SteamID64** не стоит другой
+профиль.
+
+**Можно запустить на двух компьютерах?**
+Можно, но очередь запускай только на одном. Иначе каждого друга будет обновлять дважды.
+
+<a id="ru-privacy"></a>
+## 🔒 Приватность
+
+- Расширение обращается **только** к steamhunters.com.
+- Оно не читает куки и не знает пароль от Steam. Запросы уходят с твоим обычным входом на SteamHunters,
+  как при нажатии на кнопку.
+- Настройки, очередь и журнал (с никами и Steam ID друзей) хранятся только в твоём браузере. Удалишь
+  расширение, и они удалятся вместе с ним.
+
+<a id="ru-for-developers"></a>
+## 🛠️ Для разработчиков
+
+Сборки нет: правишь файлы в `chrome-extension/`, потом жмёшь круговую стрелку на карточке расширения в
+`chrome://extensions`.
+
+- [Как это работает](docs/how-it-works.md) (на английском): запрос обновления, порядок очереди, обработка
+  ошибок.
+- `tools/make-icons.py` рисует значки, `tools/pack.sh` собирает zip для релиза.
+- Изменения: [CHANGELOG.md](CHANGELOG.md). Об уязвимостях: [SECURITY.md](SECURITY.md).
+
+<a id="ru-disclaimer"></a>
+## ⚠️ Оговорка
+
+Это неофициальный проект, он не связан со SteamHunters и Valve. Steam — товарный знак Valve Corporation.
+
+Каждое обновление — это запрос от твоего аккаунта. Если сайт начнёт отказывать, увеличь паузу.
+
+<a id="ru-license"></a>
+## 📄 Лицензия
+
+[MIT](LICENSE)
+
+<p align="right"><a href="#contents">⬆️ К содержанию</a></p>
