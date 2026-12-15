@@ -75,7 +75,7 @@ You need Chrome 110 or newer and a SteamHunters account (sign in on the site thr
 | ⏹️ Stop | Stops and resets the counters |
 | 🗂️ tab | Shows the queue tab (and brings it back if it was closed) |
 
-Counters: ✓ updated · ✕ refused · ⤼ skipped (updated recently).
+Counters: ✓ updated · 🔒 checked, but private · ✕ refused · ⤼ skipped (updated recently).
 
 💡 **Tip:** in Chrome go to Settings → Performance → **Always keep these sites active** and add
 `steamhunters.com`. Then Chrome won't put the queue tab to sleep.
@@ -99,13 +99,13 @@ With the default settings, 550 friends take about 9 hours, and each profile is u
 <a id="en-faq"></a>
 ## ❓ FAQ
 
-**Why is my own profile marked ✕?**
+**Why does the queue skip my own profile?**
 Your game details in Steam are private. Open Steam → Edit Profile → Privacy Settings and set
-**Game details** to **Public**.
+**Game details** to **Public**, then open your SteamHunters profile once so the site notices the change.
 
 **Are private friends updated too?**
-Yes. They stay in the queue, because they may become public later. While they are private, the site may
-refuse them.
+Yes. The queue checks them in every round and marks them 🔒. Once a friend makes their game details public,
+the next update loads all their stats.
 
 **The queue says "Cloudflare check" or "Paused".**
 Click **tab**, wait until the site loads (sign in if needed), then press **Resume**.
@@ -205,7 +205,7 @@ Every update is a request from your account. If the site starts refusing updates
 | ⏹️ Stop | Останавливает и сбрасывает счётчики |
 | 🗂️ tab | Показывает вкладку очереди (и открывает заново, если её закрыли) |
 
-Счётчики: ✓ обновлено · ✕ отказ · ⤼ пропущено (недавно обновлялись).
+Счётчики: ✓ обновлено · 🔒 проверено, но профиль закрыт · ✕ отказ · ⤼ пропущено (недавно обновлялись).
 
 💡 **Совет:** в Chrome открой Настройки → Производительность и добавь `steamhunters.com` в список сайтов,
 которые всегда остаются активными. Тогда Chrome не усыпит вкладку очереди.
@@ -232,12 +232,14 @@ Every update is a request from your account. If the site starts refusing updates
 <a id="ru-faq"></a>
 ## ❓ Вопросы
 
-**Почему мой профиль с ✕?**
+**Почему очередь пропускает мой профиль?**
 В Steam скрыта информация об играх. Открой Steam → Редактировать профиль → настройки приватности и
-сделай информацию об играх открытой для всех.
+сделай информацию об играх открытой для всех. Потом один раз открой свой профиль на SteamHunters, чтобы
+сайт заметил изменение.
 
 **Закрытых друзей тоже обновляет?**
-Да. Они остаются в очереди, ведь профиль могут открыть позже. Пока он закрыт, сайт может отказать.
+Да. Очередь проверяет их на каждом круге и помечает 🔒. Когда друг откроет информацию об играх, следующее
+обновление подтянет всю его статистику.
 
 **В очереди написано «Cloudflare check» или «Paused».**
 Нажми **tab**, дождись загрузки сайта (если надо, войди), потом нажми **Resume**.

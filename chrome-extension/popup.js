@@ -7,9 +7,10 @@ const DEFAULTS = { enabled: true, mode: 'all', onlySteamid: '', pauseSec: 60, sk
 const RUNNER_URL = 'https://steamhunters.com/#sh-autoupdate-runner';
 const STALE_MS = 3 * 60e3;   // no heartbeat from the queue tab for this long -> warning, "tab" reloads it
 const LOCALE = 'en-GB';      // 24-hour clock, day before month
-const ZERO = () => ({ ok: 0, refused: 0, skipped: 0, error: 0 });
+const ZERO = () => ({ ok: 0, private: 0, refused: 0, skipped: 0, error: 0 });
 const RESULT = {
   'ok':        ['✓', 'updated'],
+  'private':   ['🔒', 'checked, game details are private'],
   'refused':   ['✕', 'refused by the site'],
   'error':     ['✕', 'error'],
   'no-button': ['!', 'Update button not found or disabled'],
@@ -51,6 +52,7 @@ function renderQueue({ q, mode, beat }) {
   $('qStatus').title = text;
   $('qBar').style.width = total ? (100 * idx / total).toFixed(1) + '%' : '0';
   $('qOk').textContent = s.ok || 0;
+  $('qPriv').textContent = s.private || 0;
   $('qRef').textContent = (s.refused || 0) + (s.error || 0);
   $('qSkip').textContent = s.skipped || 0;
   $('qPos').textContent = total ? `${idx} / ${total}` : '';

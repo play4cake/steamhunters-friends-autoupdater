@@ -8,9 +8,13 @@
 //   - the friends page embeds `model: {"listData":{"pagedList":{"items":[...],"totalCount":N,"pageSize":100}}}`;
 //     each item has steamId (string), name, profileUpdated (ms), hasPrivateGameDetails; dates are new Date(ms);
 //   - Update = POST https://steamhunters.com/api/steam-users/<steamid>/update with __RequestVerificationToken
-//     in a header and in the body (the token is on every page, #antiForgeryToken input); the response is JSON
-//     {success, data, error:{message}}; on 524 (Cloudflare timeout) the site retries by itself.
-// Profiles with private game details are NOT skipped: they may become public at any time.
+//     in a header and in the body (the token is on every page, #antiForgeryToken input). The site treats any
+//     2xx response without an error as success: the body may be JSON {success, data, error:{message}}, plain
+//     text or empty (HttpService in bundles/scripts/shared, checked 2026-12-16). On 524 (Cloudflare timeout)
+//     the site retries by itself.
+// Friends with private game details are NOT skipped: the request is how the site finds out that a profile has
+// become public, and then all its stats are loaded. Until then an accepted request is counted as "private",
+// not as "ok". Your own profile is skipped while it is private.
 //
 // Storage keys (chrome.storage.local):
 //   ctl      {mode: run|pause|stop}  written only by the popup; the user's command always wins
@@ -34,7 +38,7 @@
   const RELOAD_KEY = 'sh-runner-reloads';
   const RELOAD_MAX = 2;               // automatic reloads per RELOAD_WINDOW_MS, then pause
   const RELOAD_WINDOW_MS = 10 * 60e3;
-  const ZERO = () => ({ ok: 0, refused: 0, skipped: 0, error: 0 });
+  const ZERO = () => ({ ok: 0, private: 0, refused: 0, skipped: 0, error: 0 });
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const isSteamId = (v) => typeof v === 'string' && /^\d{17}$/.test(v);
 
@@ -170,6 +174,11 @@
   }
 
   // ---------- one update (the same API request as the Update button) ----------
+  // short description of an unexpected response for the log; long token-like strings are cut out
+  function describe(r, type, text) {
+    const start = text.replace(/[\w+/=-]{24,}/g, '[...]').replace(/\s+/g, ' ').slice(0, 150);
+    return `unexpected response (HTTP ${r.status}, ${type || 'no content type'}): ${start || 'empty'}`;
+  }
   async function updateProfile(steamid) {
     const t = token();
     if (!t) return { result: 'token' };
@@ -191,12 +200,16 @@
       if (r.status === 403 && /Just a moment|challenge/i.test(text)) return { result: 'cf' };
       if (r.status === 429) return { result: 'ratelimit', wait: (+r.headers.get('Retry-After') || BACKOFF_MIN * 60) };
       if (r.status === 400 && /antiforgery|verification/i.test(text)) return { result: 'token' };
-      let j = null;
-      try { j = JSON.parse(text); } catch { /* not JSON */ }
-      if (j && j.success === true) return { result: 'ok' };
-      if (j && j.success === false) return { result: 'refused', msg: j.error?.message || '' };
-      if (!r.ok) return { result: 'refused', msg: (j && (j.message || j.error?.message)) || 'HTTP ' + r.status };
-      return { result: 'error', msg: `unexpected response (HTTP ${r.status})` };
+      const type = (r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      let j = null, parsed = false;
+      try { j = JSON.parse(text); parsed = true; } catch { /* not JSON */ }
+      if (j && (j.success === false || j.error)) return { result: 'refused', msg: j.error?.message || '' };
+      if (!r.ok) return { result: 'refused', msg: j?.message || 'HTTP ' + r.status };
+      // a whole web page (sign-in, maintenance) or broken JSON is not an answer of the update API
+      if (type === 'text/html' || /^<(!doctype|html)/i.test(text) || (type === 'application/json' && !parsed)) {
+        return { result: 'error', msg: describe(r, type, text) };
+      }
+      return { result: 'ok' };                                          // the same rule as on the site
     }
     return { result: 'error', msg: 'no response' };
   }
@@ -248,11 +261,14 @@
         schedule(500); return;
       }
 
-      // skip recently updated profiles in one pass, without timers (Chrome throttles timers in background tabs)
+      // skip recently updated profiles, and your own one while it is private, in one pass, without timers
+      // (Chrome throttles timers in background tabs)
       const stats = { ...ZERO(), ...q.stats };
       let i = q.index;
       const freshMs = s.skipFreshHours * 3600e3;
-      while (i < q.items.length && freshMs > 0 && q.items[i].updated && now - q.items[i].updated < freshMs) { stats.skipped++; i++; }
+      const isFresh = (x) => freshMs > 0 && x.updated && now - x.updated < freshMs;
+      const isOwnPrivate = (x) => x.private && x.steamId === me.steamId;
+      while (i < q.items.length && (isFresh(q.items[i]) || isOwnPrivate(q.items[i]))) { stats.skipped++; i++; }
       if (i >= q.items.length) { await finishCycle(s, stats); return; }
 
       const it = q.items[i];
@@ -272,8 +288,10 @@
         schedule(60000); return;
       }
 
-      stats[res.result]++;
-      await addLog(it.steamId, it.name, res.result, res.msg);
+      // accepted, but the friends list says the game details are private: no stats to load yet
+      const result = res.result === 'ok' && it.private ? 'private' : res.result;
+      stats[result]++;
+      await addLog(it.steamId, it.name, result, res.msg);
       const failRow = res.result === 'ok' ? 0 : (q.failRow || 0) + 1;
       const next = i + 1;
       if (next >= q.items.length) { await patch({ index: next, stats }); await finishCycle(s, stats); return; }
@@ -284,7 +302,8 @@
         schedule(60000); return;
       }
       await patch({ index: next, stats, failRow,
-                    message: res.result === 'ok' ? `updated ${it.name}` : `${it.name}: ${res.msg || res.result}` });
+                    message: result === 'private' ? `checked ${it.name} (private)`
+                      : result === 'ok' ? `updated ${it.name}` : `${it.name}: ${res.msg || res.result}` });
       schedule(s.pauseSec * 1000);
     } catch (e) {
       console.error(TAG, e);
