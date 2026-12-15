@@ -103,6 +103,8 @@ $('qTab').addEventListener('click', () => ensureRunnerTab(true));
 // ---------- settings ----------
 function fillSettings() {
   if (!['all', 'only'].includes(settings.mode)) settings.mode = DEFAULTS.mode;
+  // values saved by older versions (up to 168 h) are shown with the same limit the queue uses
+  settings.skipFreshHours = Math.min(24, Math.max(0, Number(settings.skipFreshHours) || 0));
   $('enabled').checked = settings.enabled;
   document.querySelector(`input[name=mode][value=${settings.mode}]`).checked = true;
   $('onlySteamid').value = settings.onlySteamid;
@@ -118,7 +120,7 @@ async function save() {
     mode: document.querySelector('input[name=mode]:checked').value,
     onlySteamid: $('onlySteamid').value.replace(/\D/g, '').slice(0, 17),
     pauseSec: num('pauseSec', 10, 3600),
-    skipFreshHours: num('skipFreshHours', 0, 168),
+    skipFreshHours: num('skipFreshHours', 0, 24),
     loop: $('loop').checked,
     loopGapMin: num('loopGapMin', 5, 1440),
   };
