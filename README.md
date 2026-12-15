@@ -56,7 +56,7 @@ Counters: ✓ updated · ✕ refused · ⤼ skipped (updated recently).
 | Setting | Default | What it means |
 | --- | --- | --- |
 | ⏱️ Delay between profiles | 60 s | Pause between two updates |
-| 🕒 Skip profiles updated within | 24 h | Recently updated profiles are skipped. Set 0 to update everyone |
+| 🕒 Skip profiles updated within | 24 h | Recently updated profiles are skipped. 0 to 24 h; set 0 to update everyone |
 | 🔁 Repeat | on | Start a new round when the list is done |
 | 💤 Gap between rounds | 60 min | Break before the next round |
 | 👆 Profiles I open | on | Press Update on any profile you open |
