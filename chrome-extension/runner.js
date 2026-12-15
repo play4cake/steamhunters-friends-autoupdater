@@ -24,7 +24,7 @@
   const TAG = '[sh-runner]';
   const API = 'https://steamhunters.com/api';
   const DEF = { pauseSec: 60, skipFreshHours: 24, loop: true, loopGapMin: 60 };
-  const LIMITS = { pauseSec: [10, 3600], skipFreshHours: [0, 168], loopGapMin: [5, 1440] };
+  const LIMITS = { pauseSec: [10, 3600], skipFreshHours: [0, 24], loopGapMin: [5, 1440] };
   const LOG_MAX = 50;
   const BACKOFF_FAILS = 3;            // this many refusals or errors in a row -> wait BACKOFF_MIN
   const BACKOFF_MIN = 10;

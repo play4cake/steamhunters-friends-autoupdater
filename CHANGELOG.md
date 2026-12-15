@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1 (2026-12-15)
+
+- "Skip profiles updated within, h" is now limited to 24 hours (was 168). Values saved by
+  2.3.0 above 24 are lowered to 24 automatically, in the queue and in the popup.
+
 ## 2.3.0 (2026-12-15)
 
 First public release.
