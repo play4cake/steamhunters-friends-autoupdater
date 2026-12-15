@@ -1,0 +1,10 @@
+# built extension archives
+dist/
+# saved site pages used for markup research (not published)
+page-examples/
+# editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/

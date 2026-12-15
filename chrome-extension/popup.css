@@ -1,0 +1,61 @@
+/* Steam-like colours: background #1b2838, accent #66c0f4 */
+:root { --bg: #1b2838; --panel: #16202d; --text: #c7d5e0; --muted: #8f98a0; --accent: #66c0f4;
+        --ok: #5ba32b; --err: #d9534f; --warn: #e5a33b; --line: #2a475e; }
+* { box-sizing: border-box; }
+input[type=radio], input[type=checkbox] { accent-color: var(--accent); }
+body { width: 360px; margin: 0; background: var(--bg); color: var(--text);
+       font: 13px/1.4 Roboto, Arial, sans-serif; }
+header { display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+         background: linear-gradient(90deg, #171a21, #1b2838); border-bottom: 1px solid var(--line); }
+header img { width: 32px; height: 32px; }
+header div { flex: 1; }
+h1 { margin: 0; font-size: 15px; color: #fff; }
+small, .muted { color: var(--muted); }
+section { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+h2 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 6px; font-size: 11px;
+     letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.warn { color: var(--warn); text-transform: none; letter-spacing: 0; }
+.row { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; }
+input[type=text], input[type=number] { padding: 4px 7px; border: 1px solid var(--line); border-radius: 3px;
+       background: var(--panel); color: #fff; font: inherit; }
+input[type=text] { width: 100%; margin-top: 6px; }
+input[type=number] { width: 70px; text-align: right; }
+input:disabled { opacity: .45; }
+.hint { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+.link { border: 0; background: none; color: var(--accent); font: inherit; text-transform: none;
+        letter-spacing: 0; cursor: pointer; padding: 0; }
+/* queue */
+.qstatus { min-height: 18px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: 6px; margin: 6px 0; border-radius: 3px; background: var(--panel); overflow: hidden; }
+.bar div { height: 100%; width: 0; background: linear-gradient(90deg, #47bfff, #1a44c2); transition: width .4s; }
+.qnums { display: flex; gap: 12px; font-size: 12px; }
+.qnums #qPos { margin-left: auto; }
+.btns { display: flex; gap: 6px; margin: 8px 0 4px; }
+.btn { padding: 5px 12px; border: 1px solid var(--line); border-radius: 3px; background: #2a3f5a; color: #fff;
+       font: inherit; cursor: pointer; }
+.btn:hover { background: #35506f; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.primary { background: linear-gradient(90deg, #47bfff, #1a44c2); border-color: transparent; }
+.btn.ghost { margin-left: auto; background: none; color: var(--accent); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-top: 4px; }
+label.num { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+/* log */
+#log { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; }
+#log li { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; padding: 4px 0;
+          border-bottom: 1px solid #ffffff0d; }
+#log li:last-child { border-bottom: 0; }
+#log a { color: #fff; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#log a:hover { color: var(--accent); }
+#log .time { color: var(--muted); font-size: 11px; }
+#log .empty { display: block; color: var(--muted); text-align: center; padding: 10px 0; }
+.ok { color: var(--ok); } .refused, .error { color: var(--err); } .no-button { color: var(--warn); }
+/* switch */
+.switch { position: relative; width: 34px; height: 18px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span { position: absolute; inset: 0; border-radius: 18px; background: #3d4450; cursor: pointer; }
+/* transitions only after settings are loaded, otherwise the switch visibly slides when the popup opens */
+body.ready .switch span, body.ready .switch span::before { transition: background .2s, transform .2s; }
+.switch span::before { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px;
+                       border-radius: 50%; background: #fff; }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::before { transform: translateX(16px); }

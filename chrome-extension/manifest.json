@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "SteamHunters Friends Auto Updater",
+  "short_name": "SH Auto Updater",
+  "version": "2.3.0",
+  "description": "Presses Update on SteamHunters profiles: on any profile you open, and in a background queue for you and all your friends.",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "SteamHunters Friends Auto Updater",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://steamhunters.com/id/*",
+        "https://steamhunters.com/profiles/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://steamhunters.com/*"
+      ],
+      "js": [
+        "runner.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://steamhunters.com/*"
+  ]
+}

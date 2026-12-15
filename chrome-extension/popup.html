@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/32.png" alt="">
+    <div>
+      <h1>SteamHunters</h1>
+      <small>friends auto updater · <span id="ver"></span></small>
+    </div>
+  </header>
+
+  <section>
+    <h2>Me + all friends <span id="qWarn" class="warn"></span></h2>
+    <div id="qStatus" class="qstatus">Stopped</div>
+    <div class="bar"><div id="qBar"></div></div>
+    <div class="qnums">
+      <span class="ok" title="updated">✓ <b id="qOk">0</b></span>
+      <span class="refused" title="refused or failed">✕ <b id="qRef">0</b></span>
+      <span class="muted" title="skipped (recently updated)">⤼ <b id="qSkip">0</b></span>
+      <span id="qPos" class="muted"></span>
+    </div>
+    <div class="btns">
+      <button id="qStart" class="btn primary">Start</button>
+      <button id="qPause" class="btn">Pause</button>
+      <button id="qStop" class="btn">Stop</button>
+      <button id="qTab" class="btn ghost" title="show the tab that runs the queue">tab</button>
+    </div>
+    <details>
+      <summary>Pace</summary>
+      <label class="num">Delay between profiles, s <input type="number" id="pauseSec" min="10" max="3600"></label>
+      <label class="num">Skip profiles updated within, h <input type="number" id="skipFreshHours" min="0" max="168"></label>
+      <label class="num"><span><input type="checkbox" id="loop"> Repeat, gap between rounds, min</span> <input type="number" id="loopGapMin" min="5" max="1440"></label>
+      <p class="hint">0 h: update every profile, however recently it was updated. The queue runs in a pinned
+        steamhunters.com tab while Chrome is open. If that tab is closed, press "tab" to reopen it; the queue
+        continues from the same position.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>Profiles I open
+      <label class="switch" title="Enable / disable"><input type="checkbox" id="enabled"><span></span></label>
+    </h2>
+    <label class="row"><input type="radio" name="mode" value="all"> Any profile I open</label>
+    <label class="row"><input type="radio" name="mode" value="only"> Only this SteamID64</label>
+    <input type="text" id="onlySteamid" placeholder="76561198…" inputmode="numeric" spellcheck="false">
+  </section>
+
+  <section>
+    <h2>Log <button id="clear" class="link">clear</button></h2>
+    <ul id="log"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
