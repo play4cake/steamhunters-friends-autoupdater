@@ -1,0 +1,45 @@
+name: CI
+
+# Quick checks of the extension: JavaScript syntax, the manifest, the version in the manifest
+# matches the top of CHANGELOG.md, and the release zip can be built.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: JavaScript syntax
+        run: |
+          set -euo pipefail
+          for f in chrome-extension/*.js; do node --check "$f"; echo "ok $f"; done
+
+      - name: Manifest and version
+        run: |
+          set -euo pipefail
+          ver=$(jq -er '.version' chrome-extension/manifest.json)
+          jq -e '.manifest_version == 3' chrome-extension/manifest.json >/dev/null
+          top=$(grep -m1 -oE '^## [0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -c4-)
+          echo "manifest: $ver, CHANGELOG: $top"
+          [ "$ver" = "$top" ] || { echo "::error::manifest version $ver is not the top of CHANGELOG.md ($top)"; exit 1; }
+          for icon in $(jq -r '.icons[]' chrome-extension/manifest.json); do
+            [ -f "chrome-extension/$icon" ] || { echo "::error::missing icon $icon"; exit 1; }
+          done
+
+      - name: Release zip
+        run: |
+          set -euo pipefail
+          bash -n tools/pack.sh
+          bash tools/pack.sh
+          ls -l dist/
+          unzip -l dist/*.zip | grep -q 'manifest.json'
