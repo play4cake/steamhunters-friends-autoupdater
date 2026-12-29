@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <!-- How the queue works: chrome-extension/runner.js 2.3.2 and docs/how-it-works.md -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#66c0f4"/><stop offset="1" stop-color="#1a5fb4"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.12"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    <marker id="m5ee6a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker>
+    <marker id="m7cc4ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker>
+    <marker id="ma99be0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#a99be0"/></marker>
+    
+  </defs>
+  <rect width="1280" height="800" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="800" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" fill="#ffffff" font-weight="bold">How the friends queue works</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#a99be0">one pinned steamhunters.com tab, one profile at a time · times are the defaults</text>
+<rect x="30" y="104" width="300" height="330" rx="13" fill="url(#card)" stroke="#4aa8ff" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="48" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🧩</tspan></text>
+<text x="82" y="136" font-size="17" fill="#ffffff" font-weight="bold">Popup</text>
+<text x="82" y="155" font-size="12" fill="#a99be0">your commands and settings</text>
+<rect x="44" y="170" width="272" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="66" cy="204.0" r="15" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="66" y="210.0" font-size="16" fill="#f1eeff" text-anchor="middle">▶️</text>
+<text x="90" y="191.0" font-size="14.5" fill="#ffffff" font-weight="bold">Start · Resume</text>
+<text x="90" y="209.0" font-size="12.5" fill="#c8bdf2">opens a pinned tab in the</text>
+<text x="90" y="227.0" font-size="12.5" fill="#c8bdf2">background if there is none</text>
+<rect x="44" y="247" width="272" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="66" cy="281.0" r="15" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="66" y="287.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">⏸️</tspan></text>
+<text x="90" y="268.0" font-size="14.5" fill="#ffffff" font-weight="bold">Pause · Stop</text>
+<text x="90" y="286.0" font-size="12.5" fill="#c8bdf2">only the popup writes them,</text>
+<text x="90" y="304.0" font-size="12.5" fill="#c8bdf2">the queue cannot override</text>
+<rect x="44" y="324" width="272" height="50" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="66" cy="349.0" r="15" fill="#c49bff" fill-opacity="0.2"/>
+<text x="66" y="355.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">📋</tspan></text>
+<text x="90" y="345.0" font-size="14.5" fill="#ffffff" font-weight="bold">Counters and the log</text>
+<text x="90" y="363.0" font-size="12.5" fill="#c8bdf2">last 50 results</text>
+<rect x="372" y="104" width="430" height="476" rx="13" fill="url(#card)" stroke="#66c0f4" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="390" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🔁</tspan></text>
+<text x="424" y="136" font-size="17" fill="#ffffff" font-weight="bold">Queue tab</text>
+<text x="424" y="155" font-size="12" fill="#a99be0">works inside your signed-in browser session</text>
+<rect x="386" y="170" width="402" height="50" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="408" cy="195.0" r="15" fill="#7cc4ff" fill-opacity="0.2"/>
+<text x="408" y="201.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">👥</tspan></text>
+<text x="432" y="191.0" font-size="14.5" fill="#ffffff" font-weight="bold">1. Loads your friends</text>
+<text x="432" y="209.0" font-size="12.5" fill="#c8bdf2">100 per page, 1.5 s between pages</text>
+<path d="M587 220 V232" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#m7cc4ff)"/>
+<rect x="386" y="233" width="402" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="408" cy="267.0" r="15" fill="#c49bff" fill-opacity="0.2"/>
+<text x="408" y="273.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🔃</tspan></text>
+<text x="432" y="254.0" font-size="14.5" fill="#ffffff" font-weight="bold">2. Sorts the list</text>
+<text x="432" y="272.0" font-size="12.5" fill="#c8bdf2">you first, then never updated profiles,</text>
+<text x="432" y="290.0" font-size="12.5" fill="#c8bdf2">then from the oldest update to the newest</text>
+<path d="M587 301 V313" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#m7cc4ff)"/>
+<rect x="386" y="314" width="402" height="68" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="408" cy="348.0" r="15" fill="#a99be0" fill-opacity="0.2"/>
+<text x="408" y="354.0" font-size="16" fill="#f1eeff" text-anchor="middle">⤼</text>
+<text x="432" y="335.0" font-size="14.5" fill="#ffffff" font-weight="bold">3. Skips</text>
+<text x="432" y="353.0" font-size="12.5" fill="#c8bdf2">updated within 24 h; you, while your</text>
+<text x="432" y="371.0" font-size="12.5" fill="#c8bdf2">game details are private</text>
+<path d="M587 382 V394" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#m7cc4ff)"/>
+<rect x="386" y="395" width="402" height="50" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="408" cy="420.0" r="15" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="408" y="426.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🏆</tspan></text>
+<text x="432" y="416.0" font-size="14.5" fill="#ffffff" font-weight="bold">4. Sends the same request as the button</text>
+<text x="432" y="434.0" font-size="11.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">POST /api/steam-users/&lt;id&gt;/update</text>
+<path d="M587 445 V457" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#m7cc4ff)"/>
+<rect x="386" y="458" width="402" height="50" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1" filter="url(#sh)"/>
+<circle cx="408" cy="483.0" r="15" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="408" y="489.0" font-size="16" fill="#f1eeff" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">⏱️</tspan></text>
+<text x="432" y="479.0" font-size="14.5" fill="#ffffff" font-weight="bold">5. Waits 60 s, takes the next profile</text>
+<text x="432" y="497.0" font-size="12.5" fill="#c8bdf2">round done: a break of 60 min, then again</text>
+<path d="M330 200 H370" fill="none" stroke="#7cc4ff" stroke-width="2.4" marker-end="url(#m7cc4ff)"/>
+<rect x="30" y="458" width="300" height="122" rx="13" fill="url(#card)" stroke="#8f84c4" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="48" y="492" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">💓</tspan></text>
+<text x="82" y="490" font-size="17" fill="#ffffff" font-weight="bold">One tab at a time</text>
+<text x="50" y="516" font-size="12" fill="#c8bdf2">heartbeat every 30 s; another queue tab</text>
+<text x="50" y="535" font-size="12" fill="#c8bdf2">stays on standby and takes over after</text>
+<text x="50" y="554" font-size="12" fill="#c8bdf2">3 minutes of silence</text>
+<path d="M372 520 H332" fill="none" stroke="#a99be0" stroke-width="2.4" marker-end="url(#ma99be0)"/>
+<rect x="844" y="104" width="406" height="476" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="862" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">📬</tspan></text>
+<text x="896" y="136" font-size="17" fill="#ffffff" font-weight="bold">What the answer means</text>
+<text x="896" y="155" font-size="12" fill="#a99be0">every result goes to the log</text>
+<rect x="858" y="170" width="378" height="49" rx="9" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="884" cy="194.5" r="14" fill="#5ee6a0" fill-opacity="0.2"/>
+<text x="884" y="200" font-size="15" fill="#5ee6a0" font-weight="bold" text-anchor="middle">✓</text>
+<text x="908" y="191" font-size="13.5" fill="#ffffff" font-weight="bold">updated</text>
+<text x="908" y="208" font-size="12" fill="#c8bdf2">any 2xx answer without an error</text>
+<rect x="858" y="227" width="378" height="49" rx="9" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="884" cy="251.5" r="14" fill="#c8bdf2" fill-opacity="0.2"/>
+<text x="884" y="257" font-size="15" fill="#c8bdf2" font-weight="bold" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🔒</tspan></text>
+<text x="908" y="248" font-size="13.5" fill="#ffffff" font-weight="bold">checked, private</text>
+<text x="908" y="265" font-size="12" fill="#c8bdf2">accepted, but game details are hidden</text>
+<rect x="858" y="284" width="378" height="49" rx="9" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="884" cy="308.5" r="14" fill="#ff6f7d" fill-opacity="0.2"/>
+<text x="884" y="314" font-size="15" fill="#ff6f7d" font-weight="bold" text-anchor="middle">✕</text>
+<text x="908" y="305" font-size="13.5" fill="#ffffff" font-weight="bold">refused or error</text>
+<text x="908" y="322" font-size="12" fill="#c8bdf2">the reason is in the log</text>
+<rect x="858" y="341" width="378" height="49" rx="9" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="884" cy="365.5" r="14" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="884" y="371" font-size="15" fill="#ffb84d" font-weight="bold" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">⏳</tspan></text>
+<text x="908" y="362" font-size="13.5" fill="#ffffff" font-weight="bold">3 failures in a row</text>
+<text x="908" y="379" font-size="12" fill="#c8bdf2">waits 10 minutes, then continues</text>
+<rect x="858" y="398" width="378" height="49" rx="9" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="884" cy="422.5" r="14" fill="#ffb84d" fill-opacity="0.2"/>
+<text x="884" y="428" font-size="15" fill="#ffb84d" font-weight="bold" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🐢</tspan></text>
+<text x="908" y="419" font-size="13.5" fill="#ffffff" font-weight="bold">429, too many requests</text>
+<text x="908" y="436" font-size="12" fill="#c8bdf2">waits as long as the site asks</text>
+<rect x="858" y="455" width="378" height="49" rx="9" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="884" cy="479.5" r="14" fill="#7cc4ff" fill-opacity="0.2"/>
+<text x="884" y="485" font-size="15" fill="#7cc4ff" font-weight="bold" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">🔄</tspan></text>
+<text x="908" y="476" font-size="13.5" fill="#ffffff" font-weight="bold">the site token expired</text>
+<text x="908" y="493" font-size="12" fill="#c8bdf2">reloads the tab, at most twice in 10 min</text>
+<rect x="858" y="512" width="378" height="49" rx="9" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="884" cy="536.5" r="14" fill="#ff8a5c" fill-opacity="0.2"/>
+<text x="884" y="542" font-size="15" fill="#ff8a5c" font-weight="bold" text-anchor="middle"><tspan font-family="Noto Color Emoji, sans-serif">⏸️</tspan></text>
+<text x="908" y="533" font-size="13.5" fill="#ffffff" font-weight="bold">Cloudflare check, signed out</text>
+<text x="908" y="550" font-size="12" fill="#c8bdf2">pauses until you press Resume</text>
+<path d="M802 410 H842" fill="none" stroke="#5ee6a0" stroke-width="2.4" marker-end="url(#m5ee6a0)"/>
+<text x="40" y="620" font-size="17" fill="#ffffff" font-weight="bold">One round with the default settings</text>
+<text x="1240" y="620" font-size="13" fill="#a99be0" text-anchor="end">550 friends · 60 s each · about 9 hours</text>
+<rect x="40" y="640" width="1200" height="34" rx="8" fill="#171233" stroke="#3a3170" stroke-opacity="1"/>
+<rect x="40.0" y="640" width="458.5" height="34" rx="8" fill="#66c0f4"/>
+<text x="269.2" y="662" font-size="12.5" fill="#120f26" font-weight="bold" text-anchor="middle">round 1: every profile gets an update</text>
+<rect x="548.5" y="640" width="16.5" height="34" rx="8" fill="#ffb84d"/>
+<text x="556.8" y="662" font-size="12.5" fill="#120f26" font-weight="bold" text-anchor="middle"></text>
+<text x="570.0" y="662" font-size="12.5" fill="#c8bdf2">then every 60 min: only profiles whose last update is older than 24 h</text>
+<text x="40.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="start">0 h</text>
+<text x="190.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="middle">3 h</text>
+<text x="340.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="middle">6 h</text>
+<text x="490.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="middle">9 h</text>
+<text x="640.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="middle">12 h</text>
+<text x="790.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="middle">15 h</text>
+<text x="940.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="middle">18 h</text>
+<text x="1090.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="middle">21 h</text>
+<text x="1240.0" y="694" font-size="11.5" fill="#a99be0" text-anchor="end">24 h</text>
+<rect x="30" y="716" width="1220" height="58" rx="11" fill="#171233" stroke="#5ee6a0" stroke-opacity="0.6"/>
+<text x="50" y="751" font-size="13" fill="#f1eeff"><tspan font-family="Noto Color Emoji, sans-serif">🔒</tspan> Requests go only to steamhunters.com, from your own browser. Settings, the queue and the log stay in chrome.storage.local.</text>
+  </g>
+</svg>

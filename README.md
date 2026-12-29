@@ -11,6 +11,13 @@
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
 </p>
 
+<p align="center">
+  <img src="docs/badges/friends-queue.svg" alt="A queue for you and all your friends">
+  <img src="docs/badges/auto-repeat.svg" alt="Starts a new round by itself">
+  <img src="docs/badges/local-only.svg" alt="Settings, queue and log stay in the browser">
+  <img src="docs/badges/languages.svg" alt="Documentation in English and Russian">
+</p>
+
 <a id="contents"></a>
 
 ## 📖 Contents · Содержание
@@ -43,8 +50,12 @@ Your profile and your friends' profiles stay up to date, and you don't have to o
   friends list in a background tab, one profile at a time.
 - 🔁 **Repeats on its own.** When the list is done, it waits and starts again.
 - 👆 **Updates profiles you open.** Open any profile on SteamHunters, and Update is pressed for you.
-- 📋 **Shows what happened.** A small log shows the last 50 results: ✓ updated, ✕ refused.
+- 📋 **Shows what happened.** A small log shows the last 50 results: ✓ updated, 🔒 checked but private, ✕ refused, ! button not found.
 - 🔒 **Stays in your browser.** It talks only to steamhunters.com. No servers, no tracking.
+
+<p align="center"><img src="docs/how-it-works.png" alt="How the friends queue works: the popup gives commands, one pinned tab loads and sorts the friends, sends one update a minute, and every answer goes to the log" width="100%"></p>
+
+<p align="center"><img src="docs/opened-profile.png" alt="An opened profile: Update is pressed, the site reloads the page, or refuses the update; a notice is shown each time" width="100%"></p>
 
 <a id="en-install"></a>
 ## 📦 Install
@@ -60,8 +71,6 @@ You need Chrome 110 or newer and a SteamHunters account (sign in on the site thr
 
 <a id="en-how-to-use"></a>
 ## 🚀 How to use
-
-<img src="docs/popup.png" alt="Extension popup" width="320" align="right">
 
 1. Click the extension icon.
 2. Press **Start**.
@@ -81,6 +90,19 @@ Counters: ✓ updated · 🔒 checked, but private · ✕ refused · ⤼ skipped
 `steamhunters.com`. Then Chrome won't put the queue tab to sleep.
 
 <br clear="right">
+
+<table>
+  <tr>
+    <th>Running</th>
+    <th>Paused</th>
+    <th>Between rounds</th>
+  </tr>
+  <tr>
+    <td><img src="docs/popup-running.png" alt="Popup while the queue runs: 118 of 312 profiles done" width="260"></td>
+    <td><img src="docs/popup-paused.png" alt="Popup on pause, with the Resume button" width="260"></td>
+    <td><img src="docs/popup-waiting.png" alt="Popup between rounds: the next round starts at 15:20" width="260"></td>
+  </tr>
+</table>
 
 <a id="en-settings"></a>
 ## ⚙️ Settings
@@ -137,6 +159,7 @@ extension card in `chrome://extensions`.
 
 - [How it works](docs/how-it-works.md): the site's update request, queue order, error handling.
 - `tools/make-icons.py` draws the icons, `tools/pack.sh` builds the release zip.
+- `tools/render-images.sh` and `tools/render-popup.sh` make the pictures in `docs/` (they need Chrome).
 - Changes: [CHANGELOG.md](CHANGELOG.md). Security reports: [SECURITY.md](SECURITY.md).
 
 <a id="en-disclaimer"></a>
@@ -172,9 +195,13 @@ Every update is a request from your account. If the site starts refusing updates
   в фоновой вкладке, по одному профилю.
 - 🔁 **Повторяет само.** Когда список пройден, ждёт и начинает заново.
 - 👆 **Обновляет открытые профили.** Открыл любой профиль на SteamHunters, и Update нажмётся сам.
-- 📋 **Показывает, что произошло.** В журнале последние 50 результатов: ✓ обновлён, ✕ отказ.
+- 📋 **Показывает, что произошло.** В журнале последние 50 результатов: ✓ обновлён, 🔒 проверен, но закрыт, ✕ отказ, ! кнопка не найдена.
 - 🔒 **Работает только в твоём браузере.** Обращается только к steamhunters.com. Никаких серверов и
   слежки.
+
+<p align="center"><img src="docs/how-it-works.png" alt="Как работает очередь: окно расширения даёт команды, одна закреплённая вкладка загружает и сортирует друзей, шлёт одно обновление в минуту, каждый ответ попадает в журнал" width="100%"></p>
+
+<p align="center"><img src="docs/opened-profile.png" alt="Открытый профиль: Update нажат, сайт перезагружает страницу или отказывает; каждый раз появляется уведомление" width="100%"></p>
 
 <a id="ru-install"></a>
 ## 📦 Установка
@@ -190,8 +217,6 @@ Every update is a request from your account. If the site starts refusing updates
 
 <a id="ru-how-to-use"></a>
 ## 🚀 Как пользоваться
-
-<img src="docs/popup.png" alt="Окно расширения" width="320" align="right">
 
 1. Нажми на значок расширения.
 2. Нажми **Start**.
@@ -211,6 +236,19 @@ Every update is a request from your account. If the site starts refusing updates
 которые всегда остаются активными. Тогда Chrome не усыпит вкладку очереди.
 
 <br clear="right">
+
+<table>
+  <tr>
+    <th>Работает</th>
+    <th>Пауза</th>
+    <th>Перерыв между кругами</th>
+  </tr>
+  <tr>
+    <td><img src="docs/popup-running.png" alt="Окно, когда очередь идёт: пройдено 118 из 312 профилей" width="260"></td>
+    <td><img src="docs/popup-paused.png" alt="Окно на паузе, с кнопкой Resume" width="260"></td>
+    <td><img src="docs/popup-waiting.png" alt="Окно между кругами: следующий начнётся в 15:20" width="260"></td>
+  </tr>
+</table>
 
 <a id="ru-settings"></a>
 ## ⚙️ Настройки
@@ -272,6 +310,7 @@ Chrome закрыл или заморозил вкладку. Нажми **tab**
 - [Как это работает](docs/how-it-works.md) (на английском): запрос обновления, порядок очереди, обработка
   ошибок.
 - `tools/make-icons.py` рисует значки, `tools/pack.sh` собирает zip для релиза.
+- `tools/render-images.sh` и `tools/render-popup.sh` делают картинки в `docs/` (нужен Chrome).
 - Изменения: [CHANGELOG.md](CHANGELOG.md). Об уязвимостях: [SECURITY.md](SECURITY.md).
 
 <a id="ru-disclaimer"></a>

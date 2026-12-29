@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440">
+  <!-- Automatic Update on an opened profile: chrome-extension/content.js 2.3.2. Notices use the texts and colours of toast(); the page is a neutral sketch -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#66c0f4"/><stop offset="1" stop-color="#1a5fb4"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.12"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    
+  </defs>
+  <rect width="1280" height="440" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="440" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" fill="#ffffff" font-weight="bold">Open a profile, and Update is pressed for you</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#a99be0">the page is a sketch, the notices at the bottom are the real ones · the name is an example</text>
+<rect x="30" y="104" width="390" height="250" rx="12" fill="#1b2330" stroke="#66c0f4" stroke-opacity="0.8" filter="url(#sh)"/>
+<path d="M30 128 V116 A12 12 0 0 1 42 104 H408 A12 12 0 0 1 420 116 V128 Z" fill="#2a3444"/>
+<circle cx="46" cy="116" r="4" fill="#4a586c"/>
+<circle cx="60" cy="116" r="4" fill="#4a586c"/>
+<circle cx="74" cy="116" r="4" fill="#4a586c"/>
+<rect x="50" y="146" width="64" height="64" rx="8" fill="#33415a"/>
+<circle cx="82" cy="170" r="12" fill="#5b6d8c"/><path d="M60 206 A22 20 0 0 1 104 206 Z" fill="#5b6d8c"/>
+<text x="128" y="168" font-size="17" fill="#ffffff" font-weight="bold">pixel_ranger</text>
+<rect x="128" y="180" width="110" height="8" rx="4" fill="#33415a"/>
+<rect x="128" y="196" width="76" height="8" rx="4" fill="#33415a"/>
+<rect x="310" y="150" width="92" height="30" rx="5" fill="#3d6f99"/>
+<text x="356" y="170" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle">Updating</text>
+<rect x="50" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="140" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="230" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="320" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="192" y="300" width="214" height="38" rx="6" fill="#171a21" filter="url(#sh)"/>
+<rect x="192" y="300" width="4" height="38" rx="0" fill="#66c0f4"/>
+<text x="208" y="324" font-size="13" fill="#c8bdf2"><tspan fill="#ffffff" font-weight="bold">SH</tspan></text>
+<text x="234" y="324" font-size="13" fill="#c7d5e0">Updating pixel_ranger…</text>
+<circle cx="44" cy="384" r="11" fill="#66c0f4"/>
+<text x="44" y="388.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">1</text>
+<text x="64" y="382" font-size="14.5" fill="#ffffff" font-weight="bold">The button is ready: it is pressed</text>
+<text x="64" y="402" font-size="12.5" fill="#c8bdf2">waits up to 15 s until the site enables it</text>
+<rect x="445" y="104" width="390" height="250" rx="12" fill="#1b2330" stroke="#5ba32b" stroke-opacity="0.8" filter="url(#sh)"/>
+<path d="M445 128 V116 A12 12 0 0 1 457 104 H823 A12 12 0 0 1 835 116 V128 Z" fill="#2a3444"/>
+<circle cx="461" cy="116" r="4" fill="#4a586c"/>
+<circle cx="475" cy="116" r="4" fill="#4a586c"/>
+<circle cx="489" cy="116" r="4" fill="#4a586c"/>
+<rect x="465" y="146" width="64" height="64" rx="8" fill="#33415a"/>
+<circle cx="497" cy="170" r="12" fill="#5b6d8c"/><path d="M475 206 A22 20 0 0 1 519 206 Z" fill="#5b6d8c"/>
+<text x="543" y="168" font-size="17" fill="#ffffff" font-weight="bold">pixel_ranger</text>
+<rect x="543" y="180" width="110" height="8" rx="4" fill="#33415a"/>
+<rect x="543" y="196" width="76" height="8" rx="4" fill="#33415a"/>
+<rect x="725" y="150" width="92" height="30" rx="5" fill="#2f7fb8"/>
+<text x="771" y="170" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle">Update</text>
+<rect x="465" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="555" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="645" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="735" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="657" y="300" width="164" height="38" rx="6" fill="#171a21" filter="url(#sh)"/>
+<rect x="657" y="300" width="4" height="38" rx="0" fill="#5ba32b"/>
+<text x="673" y="324" font-size="13" fill="#c8bdf2"><tspan fill="#ffffff" font-weight="bold">SH</tspan></text>
+<text x="699" y="324" font-size="13" fill="#c7d5e0">Profile updated</text>
+<circle cx="459" cy="384" r="11" fill="#5ba32b"/>
+<text x="459" y="388.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">2</text>
+<text x="479" y="382" font-size="14.5" fill="#ffffff" font-weight="bold">The site reloads the page</text>
+<text x="479" y="402" font-size="12.5" fill="#c8bdf2">no second click after this reload</text>
+<rect x="860" y="104" width="390" height="250" rx="12" fill="#1b2330" stroke="#d9534f" stroke-opacity="0.8" filter="url(#sh)"/>
+<path d="M860 128 V116 A12 12 0 0 1 872 104 H1238 A12 12 0 0 1 1250 116 V128 Z" fill="#2a3444"/>
+<circle cx="876" cy="116" r="4" fill="#4a586c"/>
+<circle cx="890" cy="116" r="4" fill="#4a586c"/>
+<circle cx="904" cy="116" r="4" fill="#4a586c"/>
+<rect x="880" y="146" width="64" height="64" rx="8" fill="#33415a"/>
+<circle cx="912" cy="170" r="12" fill="#5b6d8c"/><path d="M890 206 A22 20 0 0 1 934 206 Z" fill="#5b6d8c"/>
+<text x="958" y="168" font-size="17" fill="#ffffff" font-weight="bold">pixel_ranger</text>
+<rect x="958" y="180" width="110" height="8" rx="4" fill="#33415a"/>
+<rect x="958" y="196" width="76" height="8" rx="4" fill="#33415a"/>
+<rect x="1140" y="150" width="92" height="30" rx="5" fill="#4a586c"/>
+<text x="1186" y="170" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle">Update</text>
+<rect x="880" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="970" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="1060" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="1150" y="226" width="80" height="38" rx="6" fill="#253044"/>
+<rect x="923" y="300" width="313" height="38" rx="6" fill="#171a21" filter="url(#sh)"/>
+<rect x="923" y="300" width="4" height="38" rx="0" fill="#d9534f"/>
+<text x="939" y="324" font-size="13" fill="#c8bdf2"><tspan fill="#ffffff" font-weight="bold">SH</tspan></text>
+<text x="965" y="324" font-size="13" fill="#c7d5e0">Refused by the site, try again later</text>
+<circle cx="874" cy="384" r="11" fill="#d9534f"/>
+<text x="874" y="388.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">3</text>
+<text x="894" y="382" font-size="14.5" fill="#ffffff" font-weight="bold">Or the site refuses</text>
+<text x="894" y="402" font-size="12.5" fill="#c8bdf2">it is tried again on your next visit</text>
+  </g>
+</svg>
