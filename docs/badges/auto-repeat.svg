@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="20" viewBox="0 0 141 20" role="img" aria-label="Starts a new round by itself">
+  <title>Starts a new round by itself</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="119" height="20" fill="#2ea043"/>
+  <path d="M16 8 A5.4 5.4 0 0 0 6.2 7.4 M6 12 A5.4 5.4 0 0 0 15.8 12.6" fill="none" stroke="#ffffff" stroke-width="1.5"/><path d="M16.8 4.6 V8.6 H12.8 Z M5.2 15.4 V11.4 H9.2 Z" fill="#ffffff"/>
+  <text x="81.5" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="105" lengthAdjust="spacingAndGlyphs">repeats by itself</text>
+</svg>
