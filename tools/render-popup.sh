@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Takes pictures of the real popup (chrome-extension/popup.html) with example data: docs/popup-*.png
-# Usage: tools/render-popup.sh   (needs google-chrome or chromium; no network, the site is not opened)
-# A small stand-in for chrome.storage, chrome.tabs and chrome.runtime gives the popup made-up profiles.
+# EN: Takes pictures of the real popup (chrome-extension/popup.html) with example data: docs/popup-*.png
+#   Usage: tools/render-popup.sh   (needs google-chrome or chromium; no network, the site is not opened)
+#   A small stand-in for chrome.storage, chrome.tabs and chrome.runtime gives the popup made-up profiles.
+# RU: Снимает настоящее окно расширения (chrome-extension/popup.html) с примерами данных: docs/popup-*.png
+#   Запуск: tools/render-popup.sh   (нужен google-chrome или chromium; без сети, сайт не открывается)
+#   Маленькая замена chrome.storage, chrome.tabs и chrome.runtime даёт окну придуманные профили.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 CHROME="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 ver="$(sed -n 's/.*"version": "\([^"]*\)".*/\1/p' chrome-extension/manifest.json | head -1)"
 
-shot() {  # shot <name> <height> <storage as a JavaScript object>
+# EN: usage: shot <name> <height> <storage as a JavaScript object>
+# RU: вызов: shot <имя> <высота> <хранилище как объект JavaScript>
+shot() {
   rm -rf "$tmp/ext"; cp -r chrome-extension "$tmp/ext"
   cat > "$tmp/ext/stub.js" <<STUB
 const at = (h, m) => new Date().setHours(h, m, 0, 0);

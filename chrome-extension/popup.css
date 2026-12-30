@@ -1,4 +1,6 @@
-/* Steam-like colours: background #1b2838, accent #66c0f4 */
+/* EN: Steam-like colours: background #1b2838, accent #66c0f4
+ * RU: цвета как в Steam: фон #1b2838, акцент #66c0f4
+ */
 :root { --bg: #1b2838; --panel: #16202d; --text: #c7d5e0; --muted: #8f98a0; --accent: #66c0f4;
         --ok: #5ba32b; --err: #d9534f; --warn: #e5a33b; --line: #2a475e; }
 * { box-sizing: border-box; }
@@ -24,7 +26,7 @@ input:disabled { opacity: .45; }
 .hint { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
 .link { border: 0; background: none; color: var(--accent); font: inherit; text-transform: none;
         letter-spacing: 0; cursor: pointer; padding: 0; }
-/* queue */
+/* queue · очередь */
 .qstatus { min-height: 18px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar { height: 6px; margin: 6px 0; border-radius: 3px; background: var(--panel); overflow: hidden; }
 .bar div { height: 100%; width: 0; background: linear-gradient(90deg, #47bfff, #1a44c2); transition: width .4s; }
@@ -39,7 +41,7 @@ input:disabled { opacity: .45; }
 .btn.ghost { margin-left: auto; background: none; color: var(--accent); }
 details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-top: 4px; }
 label.num { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
-/* log */
+/* log · журнал */
 #log { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; }
 #log li { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; padding: 4px 0;
           border-bottom: 1px solid #ffffff0d; }
@@ -50,11 +52,13 @@ label.num { display: flex; justify-content: space-between; align-items: center; 
 #log .private { font-size: 11px; }
 #log .empty { display: block; color: var(--muted); text-align: center; padding: 10px 0; }
 .ok { color: var(--ok); } .refused, .error { color: var(--err); } .no-button { color: var(--warn); }
-/* switch */
+/* switch · переключатель */
 .switch { position: relative; width: 34px; height: 18px; }
 .switch input { opacity: 0; width: 0; height: 0; }
 .switch span { position: absolute; inset: 0; border-radius: 18px; background: #3d4450; cursor: pointer; }
-/* transitions only after settings are loaded, otherwise the switch visibly slides when the popup opens */
+/* EN: transitions only after settings are loaded, otherwise the switch visibly slides when the popup opens
+ * RU: плавные переходы только после загрузки настроек, иначе при открытии окна видно, как переключатель едет
+ */
 body.ready .switch span, body.ready .switch span::before { transition: background .2s, transform .2s; }
 .switch span::before { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px;
                        border-radius: 50%; background: #fff; }

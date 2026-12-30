@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
-"""Render the extension icons into chrome-extension/icons/ (16, 32, 48, 128 px).
+"""EN: Render the extension icons into chrome-extension/icons/ (16, 32, 48, 128 px).
 
-Design: a dark rounded square in Steam client colours, a light trophy in the centre
-(achievement hunting) and two blue arrows circling it (update). Small sizes use thicker
-strokes so the shapes stay readable at 16 px.
+   Design: a dark rounded square in Steam client colours, a light trophy in the centre
+   (achievement hunting) and two blue arrows circling it (update). Small sizes use thicker
+   strokes so the shapes stay readable at 16 px.
 
-Usage: python3 tools/make-icons.py [--preview out.png]
-Requires Pillow.
+   Usage: python3 tools/make-icons.py [--preview out.png]
+   Requires Pillow.
+RU: Рисует значки расширения в chrome-extension/icons/ (16, 32, 48, 128 пикселей).
+
+   Вид: тёмный скруглённый квадрат в цветах клиента Steam, в центре светлый кубок
+   (охота за достижениями) и две синие стрелки вокруг него (обновление). У маленьких размеров линии
+   толще, чтобы фигуры читались и в 16 пикселях.
+
+   Запуск: python3 tools/make-icons.py [--preview out.png]
+   Нужен Pillow.
 """
 import math
 import os
@@ -16,7 +24,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'chrome-extension', 'icons')
-S = 1024                                    # drawing canvas, downscaled afterwards
+S = 1024                                    # drawing canvas, downscaled afterwards · холст для рисования, потом уменьшается
 BG_TOP, BG_BOT = (42, 71, 94), (23, 26, 33)  # #2a475e -> #171a21
 ARROW_A, ARROW_B = (102, 192, 244), (26, 159, 255)  # #66c0f4 -> #1a9fff
 TROPHY = (231, 238, 244)
@@ -35,7 +43,8 @@ def background(img):
     mask = Image.new('L', (S, S), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, S - 1, S - 1], radius=round(S * 0.22), fill=255)
     img.paste(grad, (0, 0), mask)
-    # thin inner highlight along the top edge
+    # EN: thin inner highlight along the top edge
+    # RU: тонкий внутренний блик вдоль верхнего края
     hl = Image.new('RGBA', (S, S), (0, 0, 0, 0))
     ImageDraw.Draw(hl).rounded_rectangle([6, 6, S - 7, S - 7], radius=round(S * 0.21),
                                          outline=(255, 255, 255, 28), width=8)
@@ -43,7 +52,9 @@ def background(img):
 
 
 def arrow_arc(d, cx, cy, r, w, start, end):
-    """Arc from `start` to `end` degrees (clockwise, PIL convention) with a head at `end`."""
+    """EN: Arc from `start` to `end` degrees (clockwise, PIL convention) with a head at `end`.
+    RU: Дуга от `start` до `end` градусов (по часовой стрелке, как в PIL) с наконечником в `end`.
+    """
     steps = 48
     for i in range(steps):
         a0 = start + (end - start) * i / steps
@@ -52,34 +63,37 @@ def arrow_arc(d, cx, cy, r, w, start, end):
         d.arc([cx - r, cy - r, cx + r, cy + r], start=a0, end=a1 + 0.6, fill=col, width=round(w))
     a = math.radians(end)
     ex, ey = cx + r * math.cos(a), cy + r * math.sin(a)
-    tx, ty = -math.sin(a), math.cos(a)       # tangent, direction of travel
-    nx, ny = math.cos(a), math.sin(a)        # outward normal
+    tx, ty = -math.sin(a), math.cos(a)       # tangent, direction of travel · касательная, направление движения
+    nx, ny = math.cos(a), math.sin(a)        # outward normal · внешняя нормаль
     h = w * 1.3
     tip = (ex + tx * h * 1.1, ey + ty * h * 1.1)
     d.polygon([tip, (ex + nx * h, ey + ny * h), (ex - nx * h, ey - ny * h)], fill=ARROW_B)
 
 
 def trophy(d, cx, cy, k, bold):
-    """Trophy centred at (cx, cy); k = size unit."""
-    hw = k * 0.62                            # cup half width at the rim
+    """EN: Trophy centred at (cx, cy); k = size unit.
+    RU: Кубок с центром в (cx, cy); k = единица размера.
+    """
+    hw = k * 0.62                            # cup half width at the rim · половина ширины чаши у края
     top = cy - k * 0.78
-    # cup: rim line plus a half ellipse below
+    # EN: cup: rim line plus a half ellipse below
+    # RU: чаша: линия края и половина эллипса под ней
     d.pieslice([cx - hw, top - k * 0.55, cx + hw, top + k * 1.05], 0, 180, fill=TROPHY)
     d.rectangle([cx - hw, top, cx + hw, top + k * 0.25], fill=TROPHY)
-    # handles
+    # handles · ручки
     hr = k * 0.30
     hwid = round(k * (0.16 if bold else 0.12))
     for side in (-1, 1):
         hx = cx + side * (hw + hr * 0.15)
         d.arc([hx - hr, top + k * 0.02, hx + hr, top + k * 0.62],
               start=270 if side > 0 else 90, end=90 if side > 0 else 270, fill=TROPHY, width=hwid)
-    # stem and base
+    # stem and base · ножка и основание
     sw = k * (0.15 if bold else 0.11)
     d.rectangle([cx - sw, top + k * 0.95, cx + sw, top + k * 1.30], fill=TROPHY_SHADE)
     d.rounded_rectangle([cx - k * 0.45, top + k * 1.28, cx + k * 0.45, top + k * 1.52],
                         radius=k * 0.06, fill=TROPHY)
     if not bold:
-        # star on the cup
+        # star on the cup · звезда на чаше
         sr, sx, sy = k * 0.20, cx, top + k * 0.40
         pts = []
         for i in range(10):
@@ -96,8 +110,8 @@ def render(bold=False):
     c = S / 2
     r = S * 0.335
     w = S * (0.085 if bold else 0.062)
-    arrow_arc(d, c, c, r, w, 200, 330)       # upper arc, head on the right
-    arrow_arc(d, c, c, r, w, 20, 150)        # lower arc, head on the left
+    arrow_arc(d, c, c, r, w, 200, 330)       # upper arc, head on the right · верхняя дуга, наконечник справа
+    arrow_arc(d, c, c, r, w, 20, 150)        # lower arc, head on the left · нижняя дуга, наконечник слева
     trophy(d, c, c + S * 0.015, S * (0.25 if bold else 0.23), bold)
     return img
 

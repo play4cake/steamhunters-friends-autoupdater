@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Builds the extension archive: dist/steamhunters-friends-autoupdater-<version>.zip
-# (for copying to another machine; dist/ is not tracked by git).
+# EN: Builds the extension archive: dist/steamhunters-friends-autoupdater-<version>.zip
+#   (for copying to another machine; dist/ is not tracked by git).
+# RU: Собирает архив расширения: dist/steamhunters-friends-autoupdater-<version>.zip
+#   (чтобы перенести на другую машину; dist/ не хранится в git).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ver=$(python3 -c 'import json; print(json.load(open("chrome-extension/manifest.json"))["version"])')

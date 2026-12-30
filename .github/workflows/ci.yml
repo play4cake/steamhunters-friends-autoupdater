@@ -1,7 +1,9 @@
 name: CI
 
-# Quick checks of the extension: JavaScript syntax, the manifest, the version in the manifest
-# matches the top of CHANGELOG.md, and the release zip can be built.
+# EN: Quick checks of the extension: JavaScript syntax, the manifest, the version in the manifest
+#   matches the top of CHANGELOG.md, and the release zip can be built.
+# RU: Быстрые проверки расширения: синтаксис JavaScript, манифест, версия в манифесте
+#   совпадает с верхней в CHANGELOG.md, и zip для релиза собирается.
 on:
   push:
     branches: [main]

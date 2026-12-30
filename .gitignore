@@ -1,8 +1,8 @@
-# built extension archives
+# built extension archives · собранные архивы расширения
 dist/
-# saved site pages used for markup research (not published)
+# saved site pages used for markup research (not published) · сохранённые страницы сайта для изучения разметки (не публикуются)
 page-examples/
-# editor and OS files
+# editor and OS files · файлы редакторов и системы
 .DS_Store
 Thumbs.db
 .vscode/
