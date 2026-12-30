@@ -107,6 +107,8 @@ Counters: ✓ updated · 🔒 checked, but private · ✕ refused · ⤼ skipped
 <a id="en-settings"></a>
 ## ⚙️ Settings
 
+The popup is in English, so the names below are the same as on the screen.
+
 | Setting | Default | What it means |
 | --- | --- | --- |
 | ⏱️ Delay between profiles | 60 s | Pause between two updates |
