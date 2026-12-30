@@ -1,12 +1,17 @@
-// Extension popup: the "me + all friends" queue (runner.js in its own tab), auto-click on profiles you open
-// (content.js) and the log. User commands go to the `ctl` key, which only the popup writes, so the queue tab
-// can never overwrite a Pause or Stop.
+// EN: Extension popup: the "me + all friends" queue (runner.js in its own tab), auto-click on profiles you open
+//   (content.js) and the log. User commands go to the `ctl` key, which only the popup writes, so the queue tab
+//   can never overwrite a Pause or Stop.
+// RU: Окно расширения: очередь «я + все друзья» (runner.js в своей вкладке), автонажатие на открытых профилях
+//   (content.js) и журнал. Команды пользователя идут в ключ `ctl`, который пишет только это окно, поэтому вкладка
+//   очереди никогда не перезапишет Pause или Stop.
 'use strict';
 
 const DEFAULTS = { enabled: true, mode: 'all', onlySteamid: '', pauseSec: 60, skipFreshHours: 24, loop: true, loopGapMin: 60 };
 const RUNNER_URL = 'https://steamhunters.com/#sh-autoupdate-runner';
-const STALE_MS = 3 * 60e3;   // no heartbeat from the queue tab for this long -> warning, "tab" reloads it
-const LOCALE = 'en-GB';      // 24-hour clock, day before month
+// EN: no heartbeat from the queue tab for this long -> warning, "tab" reloads it
+// RU: столько нет сигнала от вкладки очереди -> предупреждение, «tab» её перезагружает
+const STALE_MS = 3 * 60e3;
+const LOCALE = 'en-GB';      // 24-hour clock, day before month · 24-часовой формат, день перед месяцем
 const ZERO = () => ({ ok: 0, private: 0, refused: 0, skipped: 0, error: 0 });
 const RESULT = {
   'ok':        ['✓', 'updated'],
@@ -24,7 +29,7 @@ function fmtTime(ts) {
   return d.toDateString() === new Date().toDateString() ? hm(ts) : d.toLocaleDateString(LOCALE, { day: '2-digit', month: '2-digit' }) + ' ' + hm(ts);
 }
 
-// ---------- queue ----------
+// ---------- queue · очередь ----------
 async function readQueue() {
   const { queue = {}, ctl = {}, runner = {} } = await chrome.storage.local.get(['queue', 'ctl', 'runner']);
   return { q: queue, mode: ctl.mode || 'run', beat: runner.at || 0 };
@@ -65,7 +70,8 @@ function renderQueue({ q, mode, beat }) {
 }
 const refreshQueue = async () => renderQueue(await readQueue());
 
-// find the queue tab or open it pinned in the background; a tab without a recent heartbeat is reloaded
+// EN: find the queue tab or open it pinned in the background; a tab without a recent heartbeat is reloaded
+// RU: найти вкладку очереди или открыть её закреплённой в фоне; вкладка без недавнего сигнала перезагружается
 async function ensureRunnerTab(focus) {
   const tabs = await chrome.tabs.query({ url: 'https://steamhunters.com/*' });
   const t = tabs.find((x) => (x.url || '').includes('#sh-autoupdate-runner'));
@@ -102,10 +108,11 @@ $('qStop').addEventListener('click', () => chrome.storage.local.set({
 }));
 $('qTab').addEventListener('click', () => ensureRunnerTab(true));
 
-// ---------- settings ----------
+// ---------- settings · настройки ----------
 function fillSettings() {
   if (!['all', 'only'].includes(settings.mode)) settings.mode = DEFAULTS.mode;
-  // values saved by older versions (up to 168 h) are shown with the same limit the queue uses
+  // EN: values saved by older versions (up to 168 h) are shown with the same limit the queue uses
+  // RU: значения из старых версий (до 168 ч) показываются с тем же пределом, что использует очередь
   settings.skipFreshHours = Math.min(24, Math.max(0, Number(settings.skipFreshHours) || 0));
   $('enabled').checked = settings.enabled;
   document.querySelector(`input[name=mode][value=${settings.mode}]`).checked = true;
@@ -135,7 +142,7 @@ document.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener(
 $('onlySteamid').addEventListener('input', save);
 for (const id of ['pauseSec', 'skipFreshHours', 'loopGapMin']) $(id).addEventListener('change', async () => { await save(); fillSettings(); });
 
-// ---------- log ----------
+// ---------- log · журнал ----------
 function renderLog(log) {
   const ul = $('log');
   ul.replaceChildren();
@@ -178,6 +185,7 @@ chrome.storage.onChanged.addListener((ch, area) => {
   await refreshQueue();
   renderLog(log);
   setInterval(refreshQueue, 15000);
-  // enable transitions one frame later so the first frame is drawn in the final state
+  // EN: enable transitions one frame later so the first frame is drawn in the final state
+  // RU: плавные переходы включаются на кадр позже, чтобы первый кадр сразу был в конечном виде
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 })();
